@@ -1,0 +1,13 @@
+:root{--bg:#0f1115;--fg:#e8eaed;--mut:#9aa0a6;--card:#181b21;--line:#2a2f37;--acc:#7cc4ff;--warn:#ffcc66}
+@media (prefers-color-scheme: light){:root{--bg:#f6f7f9;--fg:#1b1d21;--mut:#5f6368;--card:#fff;--line:#e3e5e8;--acc:#0b6bcb;--warn:#a15c00}}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Noto Sans TC","PingFang TC",sans-serif;background:var(--bg);color:var(--fg)}
+.top{position:sticky;top:0;z-index:50;display:flex;gap:12px;align-items:center;padding:10px 20px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top a{color:var(--acc);text-decoration:none}.top .meta{color:var(--mut);font-size:.85rem;margin-left:auto}
+.wrap{max-width:960px;margin:0 auto;padding:24px 20px}
+h1{margin:.2em 0}.lead{color:var(--mut)}
+.note{border-left:3px solid var(--warn);padding:8px 12px;background:var(--card);color:var(--mut);font-size:.9rem;border-radius:0 8px 8px 0}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:16px 0;overflow:hidden}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;font-size:.85rem}
+button{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer}
+button:hover{border-color:var(--acc)}

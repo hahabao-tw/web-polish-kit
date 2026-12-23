@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>網站質感套件 Demo 總覽</title>
+<style>
+:root{--bg:#0f1115;--fg:#e8eaed;--mut:#9aa0a6;--card:#181b21;--line:#2a2f37;--acc:#7cc4ff;--warn:#ffcc66;--ok:#6ee7a8}
+@media (prefers-color-scheme: light){:root{--bg:#f6f7f9;--fg:#1b1d21;--mut:#5f6368;--card:#fff;--line:#e3e5e8;--acc:#0b6bcb;--warn:#a15c00;--ok:#137a43} .btn,.chip.on{color:#fff!important}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui,-apple-system,"Noto Sans TC","PingFang TC",sans-serif;background:var(--bg);color:var(--fg)}
+.wrap{max-width:1200px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.6rem;margin:0 0 4px}.sub{color:var(--mut);margin:0 0 16px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#000}
+input[type=search],select{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg)}
+input[type=search]{flex:1;min-width:180px}label{color:var(--mut);display:flex;gap:6px;align-items:center}
+.count{color:var(--mut);margin-left:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:var(--acc)}
+.card header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}h2{margin:0;font-size:1.15rem}
+.grp{color:var(--mut);font-size:.8rem;white-space:nowrap}.purpose{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font-size:.78rem;border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+.lic.warn{border-color:var(--warn);color:var(--warn);font-weight:600}
+.caution{margin:0;font-size:.85rem;color:var(--mut)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.btn{background:var(--acc);color:#000;text-decoration:none;padding:7px 14px;border-radius:8px;font-weight:600}.btn.off{opacity:.5}
+.sec{color:var(--acc);text-decoration:none;padding:7px 4px}
+details summary{cursor:pointer;color:var(--mut);font-size:.85rem}details ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+details li{display:flex;gap:8px;align-items:baseline;font-size:.85rem}details a{color:var(--fg);word-break:break-word}
+.st{font-size:.7rem;border-radius:4px;padding:0 5px;flex:none}.st.ok{color:var(--ok);border:1px solid var(--ok)}.st.chk{color:var(--warn);border:1px solid var(--warn)}
+.empty{display:none;color:var(--mut);text-align:center;padding:40px}
+footer{margin-top:32px;color:var(--mut);font-size:.82rem}footer a{color:var(--acc)}
+kbd{border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:.8em}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>網站質感套件 Demo 總覽</h1>
+<p class="sub">16 個動畫／互動開源套件的官方 demo，依審查報告（2026-12-21）整理。全部為 🟡 有條件可用；4 個非 MIT 授權以黃色標示。按 <kbd>/</kbd> 搜尋。</p>
+<div class="bar" role="search">
+<button class="chip on" data-g="">全部</button><button class="chip" data-g="捲動與轉場">捲動與轉場</button><button class="chip" data-g="動畫">動畫</button><button class="chip" data-g="3D 與圖形">3D 與圖形</button><button class="chip" data-g="互動元件">互動元件</button>
+<input type="search" id="q" placeholder="搜尋名稱、功能、授權…" aria-label="搜尋">
+<label>框架<select id="fw"><option value="">全部</option><option value="vanilla">純 JS</option><option value="react">React</option><option value="both">純 JS＋框架</option></select></label>
+<label><input type="checkbox" id="mit"> 只看 MIT</label>
+<span class="count" id="count"></span>
+</div>
+<main class="grid" id="grid">
+<article class="card" data-group="捲動與轉場" data-fw="both" data-mit="1" data-search="lenis darkroomengineering/lenis 捲動與轉場 讓網頁滾輪與觸控板捲動變得平滑、可與 gsap／webgl 動畫同步的輕量捲動函式庫 mit 沒有發現問題；釘 1.3.32。">
+  <header><h2>Lenis</h2><span class="grp">捲動與轉場</span></header>
+  <p class="purpose">讓網頁滾輪與觸控板捲動變得平滑、可與 GSAP／WebGL 動畫同步的輕量捲動函式庫</p>
+  <div class="tags"><span class="lic">MIT</span><span class="fw">純 JS＋框架</span><span class="lvl" title="審查結論（commit 07c7685）">🟡 有條件可用</span><span class="ver">lenis@1.3.32</span></div>
+  <p class="caution">✅ 沒有發現問題；釘 1.3.32。</p>
+  <div class="actions"><a class="btn" href="https://lenis.dev/" target="_blank" rel="noopener noreferrer">開啟 Demo ↗</a><a class="sec" href="https://github.com/darkroomengineering/lenis" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+  <details><summary>其他連結（7）</summary><ul><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://lenis.dev/" target="_blank" rel="noopener noreferrer">官方 Demo（lenis.darkroom.engineering，轉址到 lenis.dev）</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://lenis.dev/showcase" target="_blank" rel="noopener noreferrer">Showcase（使用 Lenis 的網站集錦）</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://framer.lenis.dev/" target="_blank" rel="noopener noreferrer">lenis/framer（Framer 版本說明頁）</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://lenis.dev/templates" target="_blank" rel="noopener noreferrer">Templates（官網導覽列）</a></li><li><span class="st chk" title="自動檢查回 403，多半是網站擋程式請求；請用瀏覽器確認">需確認</span><a href="https://codepen.io/ClementRoche/pen/OJqBLod" target="_blank" rel="noopener noreferrer">CodePen：infinite 無限捲動範例</a></li><li><span class="st chk" title="自動檢查回 403，多半是網站擋程式請求；請用瀏覽器確認">需確認</span><a href="https://codepen.io/ClementRoche/pen/PoLdjpw" target="_blank" rel="noopener noreferrer">CodePen：data-lenis-prevent 巢狀捲動範例</a></li><li><span class="st chk" title="自動檢查回 403，多半是網站擋程式請求；請用瀏覽器確認">需確認</span><a href="https://codepen.io/ClementRoche/pen/emONGYN" target="_blank" rel="noopener noreferrer">CodePen：巢狀捲動範例 2</a></li></ul></details>
+</article>
+<article class="card" data-group="捲動與轉場" data-fw="vanilla" data-mit="1" data-search="barba.js barbajs/barba 捲動與轉場 讓多頁網站換頁不整頁重載、可加自訂轉場動畫，像 app 一樣流暢 mit 約 16 個月未更新；cdn 網址要寫完整版本並加 sri。">
+  <header><h2>Barba.js</h2><span class="grp">捲動與轉場</span></header>
+  <p class="purpose">讓多頁網站換頁不整頁重載、可加自訂轉場動畫，像 App 一樣流暢</p>
+  <div class="tags"><span class="lic">MIT</span><span class="fw">純 JS</span><span class="lvl" title="審查結論（commit a7c99a5）">🟡 有條件可用</span><span class="ver">@barba/core@2.10.3</span></div>
+  <p class="caution">⚠️ 約 16 個月未更新；CDN 網址要寫完整版本並加 SRI。</p>
+  <div class="actions"><a class="btn" href="https://barba.js.org/" target="_blank" rel="noopener noreferrer">開啟 Demo ↗</a><a class="sec" href="https://github.com/barbajs/barba" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+  <details><summary>其他連結（8）</summary><ul><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://barba.js.org/" target="_blank" rel="noopener noreferrer">官網（首頁本身即以 Barba 換頁）</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://barba.js.org/showcase/" target="_blank" rel="noopener noreferrer">Showcase 作品集</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://barba.js.org/examples/" target="_blank" rel="noopener noreferrer">Examples 範例頁</a></li><li><span class="st chk" title="自動檢查回 403，多半是網站擋程式請求；請用瀏覽器確認">需確認</span><a href="https://codepen.io/thierrymichel/project/full/XkkWWv" target="_blank" rel="noopener noreferrer">範例：Sync sliding（CodePen）</a></li><li><span class="st chk" title="自動檢查回 403，多半是網站擋程式請求；請用瀏覽器確認">需確認</span><a href="https://codepen.io/thierrymichel/project/full/ZrzBBK" target="_blank" rel="noopener noreferrer">範例：Once upon a router（CodePen）</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://barba.js.org/docs/getstarted/intro/" target="_blank" rel="noopener noreferrer">使用指南</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://barba.js.org/docs/getstarted/useful-links/" target="_blank" rel="noopener noreferrer">教學與課程連結</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://barba.js.org/api/" target="_blank" rel="noopener noreferrer">Developer API</a></li></ul></details>
+</article>
+<article class="card" data-group="捲動與轉場" data-fw="vanilla" data-mit="1" data-search="aos michalsnik/aos 捲動與轉場 在 html 元素加上 data-aos 屬性，捲動到該處時自動套用淡入、滑入、翻轉、縮放等 css 動畫的輕量 js 函式庫。 mit 2018 年後停更；cdn 網址要寫完整版本並加 sri。">
+  <header><h2>AOS</h2><span class="grp">捲動與轉場</span></header>
+  <p class="purpose">在 HTML 元素加上 data-aos 屬性，捲動到該處時自動套用淡入、滑入、翻轉、縮放等 CSS 動畫的輕量 JS 函式庫。</p>
+  <div class="tags"><span class="lic">MIT</span><span class="fw">純 JS</span><span class="lvl" title="審查結論（commit 329fb34）">🟡 有條件可用</span><span class="ver">aos@2.3.4</span></div>
+  <p class="caution">⚠️ 2018 年後停更；CDN 網址要寫完整版本並加 SRI。</p>
+  <div class="actions"><a class="btn" href="https://michalsnik.github.io/aos/" target="_blank" rel="noopener noreferrer">開啟 Demo ↗</a><a class="sec" href="https://github.com/michalsnik/aos" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+  <details><summary>其他連結（6）</summary><ul><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://michalsnik.github.io/aos/" target="_blank" rel="noopener noreferrer">官方 Demo 頁（gh-pages，載入 aos@2.3.1）</a></li><li><span class="st chk" title="自動檢查回 403，多半是網站擋程式請求；請用瀏覽器確認">需確認</span><a href="https://codepen.io/michalsnik/pen/WxNdvq" target="_blank" rel="noopener noreferrer">CodePen：內建動畫一覽</a></li><li><span class="st chk" title="自動檢查回 403，多半是網站擋程式請求；請用瀏覽器確認">需確認</span><a href="https://codepen.io/michalsnik/pen/jrOYVO" target="_blank" rel="noopener noreferrer">CodePen：anchor 設定</a></li><li><span class="st chk" title="自動檢查回 403，多半是網站擋程式請求；請用瀏覽器確認">需確認</span><a href="https://codepen.io/michalsnik/pen/EyxoNm" target="_blank" rel="noopener noreferrer">CodePen：anchor-placement 與 easing</a></li><li><span class="st chk" title="自動檢查回 403，多半是網站擋程式請求；請用瀏覽器確認">需確認</span><a href="https://codepen.io/michalsnik/pen/WxvNvE" target="_blank" rel="noopener noreferrer">CodePen：簡單自訂動畫</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://css-tricks.com/aos-css-driven-scroll-animation-library/" target="_blank" rel="noopener noreferrer">作者在 CSS-Tricks 的原理說明文章</a></li></ul></details>
+</article>
+<article class="card" data-group="動畫" data-fw="vanilla" data-mit="0" data-search="gsap greensock/gsap 動畫 專業級 javascript 動畫函式庫，可動畫 css、svg、canvas 等，含 scrolltrigger 捲動動畫、splittext 文字拆分等外掛 licenseref-gsap-standard-no-charge 專有免費授權：可商用，但不可把 gsap 檔案放進自己的 repo，只能用 npm／cdn 引用。">
+  <header><h2>GSAP</h2><span class="grp">動畫</span></header>
+  <p class="purpose">專業級 JavaScript 動畫函式庫，可動畫 CSS、SVG、Canvas 等，含 ScrollTrigger 捲動動畫、SplitText 文字拆分等外掛</p>
+  <div class="tags"><span class="lic warn">LicenseRef-GSAP-Standard-No-Charge</span><span class="fw">純 JS</span><span class="lvl" title="審查結論（commit 5e6c35f）">🟡 有條件可用</span><span class="ver">gsap@3.15.1</span></div>
+  <p class="caution">⚠️ 專有免費授權：可商用，但不可把 GSAP 檔案放進自己的 repo，只能用 npm／CDN 引用。</p>
+  <div class="actions"><a class="btn" href="https://demos.gsap.com/" target="_blank" rel="noopener noreferrer">開啟 Demo ↗</a><a class="sec" href="https://github.com/greensock/GSAP" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+  <details><summary>其他連結（7）</summary><ul><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://demos.gsap.com/" target="_blank" rel="noopener noreferrer">Demos &amp; starter templates（官方 demo 集）</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://gsap.com/showcase/" target="_blank" rel="noopener noreferrer">Showcase（使用 GSAP 的網站展示）</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://gsap.com/docs/v3/Eases/" target="_blank" rel="noopener noreferrer">Ease Visualizer（緩動曲線互動工具）</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://gsap.com/resources/get-started/" target="_blank" rel="noopener noreferrer">Getting started guide</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://gsap.com/docs/v3/" target="_blank" rel="noopener noreferrer">Docs</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://gsap.com/cheatsheet/" target="_blank" rel="noopener noreferrer">Cheat sheet</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://gsap.com/" target="_blank" rel="noopener noreferrer">官網首頁</a></li></ul></details>
+</article>
+<article class="card" data-group="動畫" data-fw="vanilla" data-mit="1" data-search="anime.js juliangarnier/anime 動畫 原生 javascript 動畫引擎，用同一套 animate／timeline api 驅動 css、svg、dom 屬性與 js 物件（含 three.js 轉接器），另含拖曳、捲動觸發、文字拆分與版面轉場。 mit 視覺化編輯器另售、不在 mit 範圍；用 dist/modules 而非單行 min 檔。">
+  <header><h2>Anime.js</h2><span class="grp">動畫</span></header>
+  <p class="purpose">原生 JavaScript 動畫引擎，用同一套 animate／timeline API 驅動 CSS、SVG、DOM 屬性與 JS 物件（含 Three.js 轉接器），另含拖曳、捲動觸發、文字拆分與版面轉場。</p>
+  <div class="tags"><span class="lic">MIT</span><span class="fw">純 JS</span><span class="lvl" title="審查結論（commit 271ec67）">🟡 有條件可用</span><span class="ver">animejs@5.1.0</span></div>
+  <p class="caution">⚠️ 視覺化編輯器另售、不在 MIT 範圍；用 dist/modules 而非單行 min 檔。</p>
+  <div class="actions"><a class="btn" href="https://animejs.com/" target="_blank" rel="noopener noreferrer">開啟 Demo ↗</a><a class="sec" href="https://github.com/juliangarnier/anime" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+  <details><summary>其他連結（6）</summary><ul><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://animejs.com/" target="_blank" rel="noopener noreferrer">官網首頁（本身即動畫展示）</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://animejs.com/documentation" target="_blank" rel="noopener noreferrer">官方文件（每個 API 附可互動範例）</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://animejs.com/easing-editor" target="_blank" rel="noopener noreferrer">Easing 編輯器</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://animejs.com/editor" target="_blank" rel="noopener noreferrer">Anime.js 視覺化編輯器（另一個專有授權套件 @animatorkit/editor）</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://animejs.com/learn" target="_blank" rel="noopener noreferrer">Learn 教學</a></li><li><span class="st chk" title="自動檢查回 403，多半是網站擋程式請求；請用瀏覽器確認">需確認</span><a href="https://github.com/juliangarnier/anime/tree/master/examples" target="_blank" rel="noopener noreferrer">repo 內 examples/ 原始碼（25 個範例，需本機 vite 執行，無線上託管）</a></li></ul></details>
+</article>
+<article class="card" data-group="動畫" data-fw="both" data-mit="1" data-search="motion motiondivision/motion 動畫 網頁動畫函式庫：彈簧、手勢（hover／按壓）、版面轉場、捲動連動等動畫，提供純 js 與 react api mit repo 含 ai 代理設定檔，不要用 ai 代理開其原始碼；npm 套件不受影響。">
+  <header><h2>Motion</h2><span class="grp">動畫</span></header>
+  <p class="purpose">網頁動畫函式庫：彈簧、手勢（hover／按壓）、版面轉場、捲動連動等動畫，提供純 JS 與 React API</p>
+  <div class="tags"><span class="lic">MIT</span><span class="fw">純 JS＋框架</span><span class="lvl" title="審查結論（commit 95c12c6）">🟡 有條件可用</span><span class="ver">motion@15.0.3</span></div>
+  <p class="caution">⚠️ repo 含 AI 代理設定檔，不要用 AI 代理開其原始碼；npm 套件不受影響。</p>
+  <div class="actions"><a class="btn" href="https://motion.dev/examples" target="_blank" rel="noopener noreferrer">開啟 Demo ↗</a><a class="sec" href="https://github.com/motiondivision/motion" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+  <details><summary>其他連結（6）</summary><ul><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://motion.dev/examples" target="_blank" rel="noopener noreferrer">Motion 官方範例集（450+ 範例，含教學）</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://motion.dev" target="_blank" rel="noopener noreferrer">Motion 官網首頁</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://motion.dev/docs/react" target="_blank" rel="noopener noreferrer">Motion for React 文件</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://motion.dev/docs/quick-start" target="_blank" rel="noopener noreferrer">Motion for JavaScript 快速入門</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://motion.dev/docs/vue" target="_blank" rel="noopener noreferrer">Motion for Vue 文件（motion-v，另一個 repo）</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://motion.dev/studio" target="_blank" rel="noopener noreferrer">Motion Studio 視覺化動畫編輯器（產品頁）</a></li></ul></details>
+</article>
+<article class="card" data-group="動畫" data-fw="both" data-mit="0" data-search="theatre.js theatre-js/theatre 動畫 網頁動畫函式庫加瀏覽器內的時間軸動畫編輯器，可視覺化編排 three.js 3d 物件、html/svg 與任意 js 數值的關鍵影格動畫 apache-2.0 (core/dataverse/r3f/react/saaz/utils/theatric) + agpl-3.0-only (studio, app) 編輯器 @theatre/studio 為 agpl，不可打包上線；2024 年後停止維護。">
+  <header><h2>Theatre.js</h2><span class="grp">動畫</span></header>
+  <p class="purpose">網頁動畫函式庫加瀏覽器內的時間軸動畫編輯器，可視覺化編排 THREE.js 3D 物件、HTML/SVG 與任意 JS 數值的關鍵影格動畫</p>
+  <div class="tags"><span class="lic warn">Apache-2.0 (core/dataverse/r3f/react/saaz/utils/theatric) + AGPL-3.0-only (studio, app)</span><span class="fw">純 JS＋框架</span><span class="lvl" title="審查結論（commit 6ea82b9）">🟡 有條件可用</span><span class="ver">@theatre/core（執行期，Apache-2.0）＋ @theatre/studio（編輯器，AGPL-3.0-only）@0.7.2</span></div>
+  <p class="caution">⚠️ 編輯器 @theatre/studio 為 AGPL，不可打包上線；2024 年後停止維護。</p>
+  <div class="actions"><a class="btn" href="https://www.theatrejs.com" target="_blank" rel="noopener noreferrer">開啟 Demo ↗</a><a class="sec" href="https://github.com/theatre-js/theatre" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+  <details><summary>其他連結（9）</summary><ul><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://www.theatrejs.com" target="_blank" rel="noopener noreferrer">官網首頁（含作品影片與社群作品連結）</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://www.theatrejs.com/docs/latest" target="_blank" rel="noopener noreferrer">官方文件</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://www.theatrejs.com/docs/latest/getting-started/with-three-js" target="_blank" rel="noopener noreferrer">入門教學：搭配 THREE.js</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://www.theatrejs.com/docs/latest/getting-started/with-react-three-fiber" target="_blank" rel="noopener noreferrer">入門教學：搭配 React Three Fiber</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://www.theatrejs.com/docs/latest/getting-started/with-html-svg" target="_blank" rel="noopener noreferrer">入門教學：HTML／SVG 動畫</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://www.youtube.com/watch?v=icR9EIS1q34" target="_blank" rel="noopener noreferrer">Crash course 教學影片（YouTube）</a></li><li><span class="st chk" title="自動檢查回 403，多半是網站擋程式請求；請用瀏覽器確認">需確認</span><a href="https://codesandbox.io/s/theatric-demo-vcgcmi?file=/src/App.js" target="_blank" rel="noopener noreferrer">Theatric + react-three-fiber 範例（CodeSandbox）</a></li><li><span class="st chk" title="自動檢查回 403，多半是網站擋程式請求；請用瀏覽器確認">需確認</span><a href="https://codesandbox.io/s/theatric-assets-demo-gl8x2k" target="_blank" rel="noopener noreferrer">Theatric 素材範例（CodeSandbox）</a></li><li><span class="st chk" title="自動檢查回 403，多半是網站擋程式請求；請用瀏覽器確認">需確認</span><a href="https://github.com/theatre-js/theatre/tree/main/examples" target="_blank" rel="noopener noreferrer">repo 內範例原始碼（examples/）</a></li></ul></details>
+</article>
+<article class="card" data-group="動畫" data-fw="vanilla" data-mit="1" data-search="lottie airbnb/lottie-web 動畫 在網頁上以 svg／canvas／html 即時播放由 after effects（bodymovin 外掛）匯出的 json 向量動畫。 mit 完整版會 eval 動畫內的 expressions；改用 lottie_light，且不要安裝 repo 內的 ae 外掛。">
+  <header><h2>Lottie</h2><span class="grp">動畫</span></header>
+  <p class="purpose">在網頁上以 SVG／Canvas／HTML 即時播放由 After Effects（Bodymovin 外掛）匯出的 JSON 向量動畫。</p>
+  <div class="tags"><span class="lic">MIT</span><span class="fw">純 JS</span><span class="lvl" title="審查結論（commit bede03d）">🟡 有條件可用</span><span class="ver">lottie-web@5.13.0</span></div>
+  <p class="caution">⚠️ 完整版會 eval 動畫內的 expressions；改用 lottie_light，且不要安裝 repo 內的 AE 外掛。</p>
+  <div class="actions"><a class="btn" href="https://lottie.airbnb.tech/#/web" target="_blank" rel="noopener noreferrer">開啟 Demo ↗</a><a class="sec" href="https://github.com/airbnb/lottie-web" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+  <details><summary>其他連結（6）</summary><ul><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://lottie.airbnb.tech/#/web" target="_blank" rel="noopener noreferrer">官方文件站（含 Web 使用說明與範例）</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://lottie.airbnb.tech/#/community-showcase" target="_blank" rel="noopener noreferrer">官方 Community Showcase</a></li><li><span class="st chk" title="自動檢查回 403，多半是網站擋程式請求；請用瀏覽器確認">需確認</span><a href="https://codepen.io/airnan/project/editor/ZeNONO/" target="_blank" rel="noopener noreferrer">基本實作 Demo（CodePen 專案）</a></li><li><span class="st chk" title="自動檢查回 403，多半是網站擋程式請求；請用瀏覽器確認">需確認</span><a href="https://codepen.io/collection/nVYWZR/" target="_blank" rel="noopener noreferrer">CodePen 範例集</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://www.youtube.com/watch?v=5XMUJdjI0L8" target="_blank" rel="noopener noreferrer">匯出與載入動畫的教學影片</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://cdnjs.com/libraries/bodymovin" target="_blank" rel="noopener noreferrer">CDN 檔案（cdnjs）</a></li></ul></details>
+</article>
+<article class="card" data-group="3D 與圖形" data-fw="vanilla" data-mit="1" data-search="three.js mrdoob/three.js 3d 與圖形 在瀏覽器以 webgl／webgpu 繪製 3d 場景、模型、動畫與 vr／ar 的 javascript 函式庫 mit examples 內部分模型／音樂／貼圖禁止商用，不要直接複製素材。">
+  <header><h2>Three.js</h2><span class="grp">3D 與圖形</span></header>
+  <p class="purpose">在瀏覽器以 WebGL／WebGPU 繪製 3D 場景、模型、動畫與 VR／AR 的 JavaScript 函式庫</p>
+  <div class="tags"><span class="lic">MIT</span><span class="fw">純 JS</span><span class="lvl" title="審查結論（commit ef8cc64）">🟡 有條件可用</span><span class="ver">three@0.188.0</span></div>
+  <p class="caution">⚠️ examples 內部分模型／音樂／貼圖禁止商用，不要直接複製素材。</p>
+  <div class="actions"><a class="btn" href="https://threejs.org/" target="_blank" rel="noopener noreferrer">開啟 Demo ↗</a><a class="sec" href="https://github.com/mrdoob/three.js" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+  <details><summary>其他連結（6）</summary><ul><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://threejs.org/" target="_blank" rel="noopener noreferrer">官網首頁（含精選作品 showcase）</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://threejs.org/examples/" target="_blank" rel="noopener noreferrer">官方 Examples（618 個範例，依 files.json 統計）</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://threejs.org/editor/" target="_blank" rel="noopener noreferrer">官方線上編輯器（Editor）</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://threejs.org/docs/" target="_blank" rel="noopener noreferrer">Docs（API 文件）</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://threejs.org/manual/" target="_blank" rel="noopener noreferrer">Manual（入門教學，內含可互動範例）</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://jsfiddle.net/w43x5Lgh/" target="_blank" rel="noopener noreferrer">README 旋轉方塊 jsfiddle playground</a></li></ul></details>
+</article>
+<article class="card" data-group="3D 與圖形" data-fw="react" data-mit="1" data-search="react three fiber pmndrs/react-three-fiber 3d 與圖形 react 的 three.js 渲染器：用 jsx 元件宣告 3d 場景，搭配 useframe 等 hook 做動畫與互動 mit 僅支援 react 19；npm 版本對不到公開 commit，要釘版本＋lockfile。">
+  <header><h2>React Three Fiber</h2><span class="grp">3D 與圖形</span></header>
+  <p class="purpose">React 的 three.js 渲染器：用 JSX 元件宣告 3D 場景，搭配 useFrame 等 hook 做動畫與互動</p>
+  <div class="tags"><span class="lic">MIT</span><span class="fw">React</span><span class="lvl" title="審查結論（commit d23a8b4）">🟡 有條件可用</span><span class="ver">@react-three/fiber@9.8.2</span></div>
+  <p class="caution">⚠️ 僅支援 React 19；npm 版本對不到公開 commit，要釘版本＋lockfile。</p>
+  <div class="actions"><a class="btn" href="https://r3f.docs.pmnd.rs/getting-started/examples" target="_blank" rel="noopener noreferrer">開啟 Demo ↗</a><a class="sec" href="https://github.com/pmndrs/react-three-fiber" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+  <details><summary>其他連結（8）</summary><ul><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://r3f.docs.pmnd.rs/getting-started/examples" target="_blank" rel="noopener noreferrer">官方範例總覽（Examples / Showcase，文件站）</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://pmndrs.github.io/examples/" target="_blank" rel="noopener noreferrer">pmndrs 範例集首頁（全部 demo 的 GitHub Pages）</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://pmndrs.github.io/examples/shopping/" target="_blank" rel="noopener noreferrer">Shopping demo（Showcase 第一個）</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://pmndrs.github.io/examples/lusion-connectors/" target="_blank" rel="noopener noreferrer">Lusion connectors</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://pmndrs.github.io/examples/monitors/" target="_blank" rel="noopener noreferrer">Monitors（bloom / DOF 效果）</a></li><li><span class="st chk" title="自動檢查回 403，多半是網站擋程式請求；請用瀏覽器確認">需確認</span><a href="https://codesandbox.io/s/rrppl0y8l4" target="_blank" rel="noopener noreferrer">README 基本範例 live demo（CodeSandbox，JS）</a></li><li><span class="st chk" title="自動檢查回 403，多半是網站擋程式請求；請用瀏覽器確認">需確認</span><a href="https://codesandbox.io/s/icy-tree-brnsm" target="_blank" rel="noopener noreferrer">README TypeScript 範例 live demo（CodeSandbox）</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://r3f.docs.pmnd.rs/" target="_blank" rel="noopener noreferrer">官方文件首頁</a></li></ul></details>
+</article>
+<article class="card" data-group="3D 與圖形" data-fw="vanilla" data-mit="1" data-search="pixijs pixijs/pixijs 3d 與圖形 用 webgl／webgpu 在網頁上繪製高效能 2d 動畫、遊戲與特效的渲染引擎 mit ktx2／basis 轉碼器預設從 jsdelivr 載入，改成自架。">
+  <header><h2>PixiJS</h2><span class="grp">3D 與圖形</span></header>
+  <p class="purpose">用 WebGL／WebGPU 在網頁上繪製高效能 2D 動畫、遊戲與特效的渲染引擎</p>
+  <div class="tags"><span class="lic">MIT</span><span class="fw">純 JS</span><span class="lvl" title="審查結論（commit faa85b9）">🟡 有條件可用</span><span class="ver">pixi.js@8.24.0</span></div>
+  <p class="caution">⚠️ KTX2／Basis 轉碼器預設從 jsDelivr 載入，改成自架。</p>
+  <div class="actions"><a class="btn" href="https://pixijs.com/8.x/examples" target="_blank" rel="noopener noreferrer">開啟 Demo ↗</a><a class="sec" href="https://github.com/pixijs/pixijs" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+  <details><summary>其他連結（8）</summary><ul><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://pixijs.com/8.x/examples" target="_blank" rel="noopener noreferrer">官方 Examples（線上可編輯範例）</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://pixijs.com/showcase" target="_blank" rel="noopener noreferrer">Showcase（作品展示）</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://pixijs.com/8.x/playground/" target="_blank" rel="noopener noreferrer">Playground</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://pixijs.com/8.x/tutorials" target="_blank" rel="noopener noreferrer">Tutorials</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://pixijs.com/8.x/guides/" target="_blank" rel="noopener noreferrer">Guides</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://pixijs.download/release/docs/index.html" target="_blank" rel="noopener noreferrer">API 文件</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://pixijs.io/create-pixi/" target="_blank" rel="noopener noreferrer">create-pixi 專案範本</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://pixijs.com/3d" target="_blank" rel="noopener noreferrer">PixiJS 3D</a></li></ul></details>
+</article>
+<article class="card" data-group="3D 與圖形" data-fw="vanilla" data-mit="1" data-search="paper.js paperjs/paper.js 3d 與圖形 在 html5 canvas 上做向量圖形繪製、路徑布林運算與動畫的 javascript 函式庫，附 paperscript 腳本語言 mit paperscript 會 eval 腳本；只用 js api 時改用 paper-slim。1.0 仍為 rc。">
+  <header><h2>Paper.js</h2><span class="grp">3D 與圖形</span></header>
+  <p class="purpose">在 HTML5 Canvas 上做向量圖形繪製、路徑布林運算與動畫的 JavaScript 函式庫，附 PaperScript 腳本語言</p>
+  <div class="tags"><span class="lic">MIT</span><span class="fw">純 JS</span><span class="lvl" title="審查結論（commit 119616f）">🟡 有條件可用</span><span class="ver">paper@0.17.0（npm latest）；1.0.0-rc.5（npm next）</span></div>
+  <p class="caution">⚠️ PaperScript 會 eval 腳本；只用 JS API 時改用 paper-slim。1.0 仍為 RC。</p>
+  <div class="actions"><a class="btn" href="https://paperjs.org/" target="_blank" rel="noopener noreferrer">開啟 Demo ↗</a><a class="sec" href="https://github.com/paperjs/paper.js" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+  <details><summary>其他連結（6）</summary><ul><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://paperjs.org/" target="_blank" rel="noopener noreferrer">Paper.js 官網首頁</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://paperjs.org/examples/" target="_blank" rel="noopener noreferrer">Examples（官方範例集）</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://paperjs.org/showcase/" target="_blank" rel="noopener noreferrer">Showcase（作品展示）</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://sketch.paperjs.org/" target="_blank" rel="noopener noreferrer">Sketch（線上 PaperScript 編輯器／playground）</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://paperjs.org/tutorials/" target="_blank" rel="noopener noreferrer">Tutorials（教學）</a></li><li><span class="st chk" title="自動檢查回 403，多半是網站擋程式請求；請用瀏覽器確認">需確認</span><a href="https://github.com/paperjs/paper.js/tree/main/examples" target="_blank" rel="noopener noreferrer">repo 內 examples/ 原始碼（需先建置 dist 才能在本機開）</a></li></ul></details>
+</article>
+<article class="card" data-group="3D 與圖形" data-fw="vanilla" data-mit="0" data-search="p5.js processing/p5.js 3d 與圖形 在瀏覽器用簡單的 setup()/draw() 畫 2d／3d 圖形與互動動畫的創意程式設計函式庫，常用於生成藝術。 lgpl-2.1-only lgpl-2.1；官網範例與 reference 為 cc by-nc-sa，不可抄進商業網站。">
+  <header><h2>p5.js</h2><span class="grp">3D 與圖形</span></header>
+  <p class="purpose">在瀏覽器用簡單的 setup()/draw() 畫 2D／3D 圖形與互動動畫的創意程式設計函式庫，常用於生成藝術。</p>
+  <div class="tags"><span class="lic warn">LGPL-2.1-only</span><span class="fw">純 JS</span><span class="lvl" title="審查結論（commit 9eeb873）">🟡 有條件可用</span><span class="ver">p5@2.4.0</span></div>
+  <p class="caution">⚠️ LGPL-2.1；官網範例與 Reference 為 CC BY-NC-SA，不可抄進商業網站。</p>
+  <div class="actions"><a class="btn" href="https://p5js.org/" target="_blank" rel="noopener noreferrer">開啟 Demo ↗</a><a class="sec" href="https://github.com/processing/p5.js" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+  <details><summary>其他連結（8）</summary><ul><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://p5js.org/" target="_blank" rel="noopener noreferrer">p5.js 官網</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://p5js.org/examples/" target="_blank" rel="noopener noreferrer">Examples 範例集</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://editor.p5js.org/" target="_blank" rel="noopener noreferrer">p5.js Web Editor（線上 playground）</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://p5js.org/sketches/" target="_blank" rel="noopener noreferrer">社群作品 Sketches</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://p5js.org/reference/" target="_blank" rel="noopener noreferrer">Reference 參考文件（含互動範例）</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://p5js.org/tutorials/" target="_blank" rel="noopener noreferrer">Tutorials 教學</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://p5js.org/libraries/" target="_blank" rel="noopener noreferrer">Libraries 社群擴充</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://v1.p5js.org/" target="_blank" rel="noopener noreferrer">p5.js 1.x 舊版網站</a></li></ul></details>
+</article>
+<article class="card" data-group="互動元件" data-fw="vanilla" data-mit="0" data-search="typed.js mattboldt/typed.js 互動元件 在網頁元素中逐字打出、倒退刪除並循環多段文字的打字動畫函式庫（v3.0.0 起為 gpl-3.0／付費商業授權） gpl-3.0-or-later v3 為 gpl-3.0，閉源商用需付費授權（v2.1.0 仍為 mit）；預設 innerhtml，勿放使用者輸入。">
+  <header><h2>Typed.js</h2><span class="grp">互動元件</span></header>
+  <p class="purpose">在網頁元素中逐字打出、倒退刪除並循環多段文字的打字動畫函式庫（v3.0.0 起為 GPL-3.0／付費商業授權）</p>
+  <div class="tags"><span class="lic warn">GPL-3.0-or-later</span><span class="fw">純 JS</span><span class="lvl" title="審查結論（commit b2d6a7d）">🟡 有條件可用</span><span class="ver">typed.js@3.0.0</span></div>
+  <p class="caution">⚠️ v3 為 GPL-3.0，閉源商用需付費授權（v2.1.0 仍為 MIT）；預設 innerHTML，勿放使用者輸入。</p>
+  <div class="actions"><a class="btn" href="https://mattboldt.com/demos/typed-js/" target="_blank" rel="noopener noreferrer">開啟 Demo ↗</a><a class="sec" href="https://github.com/mattboldt/typed.js" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+  <details><summary>其他連結（6）</summary><ul><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://mattboldt.com/demos/typed-js/" target="_blank" rel="noopener noreferrer">Live Demo（官方主 demo）</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://mattboldt.github.io/typed.js/" target="_blank" rel="noopener noreferrer">View All Demos（GitHub Pages 全部範例）</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://mattboldt.github.io/typed.js/docs/" target="_blank" rel="noopener noreferrer">Full Docs（API 文件）</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://jsfiddle.net/mattboldt/60h9an7y/" target="_blank" rel="noopener noreferrer">JSFiddle：React hook 函式元件範例</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://jsfiddle.net/mattboldt/ovat9jmp/" target="_blank" rel="noopener noreferrer">JSFiddle：React class 元件範例</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://jsfiddle.net/mattboldt/1xs3LLmL/" target="_blank" rel="noopener noreferrer">JSFiddle：基本 playground（issue 範本用）</a></li></ul></details>
+</article>
+<article class="card" data-group="互動元件" data-fw="both" data-mit="1" data-search="swiper nolimits4web/swiper 互動元件 支援觸控滑動、硬體加速轉場與 3d 效果（cube、coverflow、cards 等）的輪播／滑塊函式庫 mit demos 內照片未標授權，不要拿去用。">
+  <header><h2>Swiper</h2><span class="grp">互動元件</span></header>
+  <p class="purpose">支援觸控滑動、硬體加速轉場與 3D 效果（Cube、Coverflow、Cards 等）的輪播／滑塊函式庫</p>
+  <div class="tags"><span class="lic">MIT</span><span class="fw">純 JS＋框架</span><span class="lvl" title="審查結論（commit 5626b79）">🟡 有條件可用</span><span class="ver">swiper@14.5.0</span></div>
+  <p class="caution">⚠️ demos 內照片未標授權，不要拿去用。</p>
+  <div class="actions"><a class="btn" href="https://swiperjs.com/demos" target="_blank" rel="noopener noreferrer">開啟 Demo ↗</a><a class="sec" href="https://github.com/nolimits4web/swiper" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+  <details><summary>其他連結（10）</summary><ul><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://swiperjs.com/demos" target="_blank" rel="noopener noreferrer">官方 Demos（全部效果範例：3D Cube、Coverflow、Cards、Creative、Fade、Flip 等）</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://swiperjs.com" target="_blank" rel="noopener noreferrer">官方首頁</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://swiperjs.com/get-started" target="_blank" rel="noopener noreferrer">Get Started（安裝與基本用法）</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://swiperjs.com/swiper-api" target="_blank" rel="noopener noreferrer">API 文件</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://swiperjs.com/playground" target="_blank" rel="noopener noreferrer">線上 Playground</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://swiperjs.com/react" target="_blank" rel="noopener noreferrer">Swiper React 文件</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://swiperjs.com/vue" target="_blank" rel="noopener noreferrer">Swiper Vue 文件</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://swiperjs.com/element" target="_blank" rel="noopener noreferrer">Swiper Element（Web Component）文件</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://studio.swiperjs.com" target="_blank" rel="noopener noreferrer">Swiper Studio（官方付費／免寫程式的編輯器，非本 repo 內容）</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://uiinitiative.com" target="_blank" rel="noopener noreferrer">UI Initiative（官方付費特效範本，非本 repo 內容）</a></li></ul></details>
+</article>
+<article class="card" data-group="互動元件" data-fw="vanilla" data-mit="1" data-search="matter.js liabru/matter-js 互動元件 網頁用的 2d 剛體物理引擎：重力、碰撞、摩擦、約束，內建 canvas 渲染 mit readme gallery 的 glyphfinder.com 會轉址到可疑網域，不要點；約 2.5 年無新版。">
+  <header><h2>Matter.js</h2><span class="grp">互動元件</span></header>
+  <p class="purpose">網頁用的 2D 剛體物理引擎：重力、碰撞、摩擦、約束，內建 Canvas 渲染</p>
+  <div class="tags"><span class="lic">MIT</span><span class="fw">純 JS</span><span class="lvl" title="審查結論（commit b8ee71c）">🟡 有條件可用</span><span class="ver">matter-js@0.20.0</span></div>
+  <p class="caution">⚠️ README Gallery 的 glyphfinder.com 會轉址到可疑網域，不要點；約 2.5 年無新版。</p>
+  <div class="actions"><a class="btn" href="https://brm.io/matter-js/" target="_blank" rel="noopener noreferrer">開啟 Demo ↗</a><a class="sec" href="https://github.com/liabru/matter-js" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+  <details><summary>其他連結（8）</summary><ul><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://brm.io/matter-js/" target="_blank" rel="noopener noreferrer">官方首頁</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://brm.io/matter-js/demo/" target="_blank" rel="noopener noreferrer">Demo 總覽（可切換約 40 個範例）</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://brm.io/matter-js/demo/#mixed" target="_blank" rel="noopener noreferrer">Mixed Shapes</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://brm.io/matter-js/demo/#newtonsCradle" target="_blank" rel="noopener noreferrer">Newton&#x27;s Cradle</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://brm.io/matter-js/demo/#softBody" target="_blank" rel="noopener noreferrer">Basic Soft Bodies</a></li><li><span class="st ok" title="已以 HTTP 狀態碼確認可開">200</span><a href="https://brm.io/matter-js/docs/" target="_blank" rel="noopener noreferrer">API 文件</a></li><li><span class="st chk" title="自動檢查回 403，多半是網站擋程式請求；請用瀏覽器確認">需確認</span><a href="https://codepen.io/collection/Fuagy/" target="_blank" rel="noopener noreferrer">CodePen 範例集</a></li><li><span class="st chk" title="自動檢查回 403，多半是網站擋程式請求；請用瀏覽器確認">需確認</span><a href="https://github.com/liabru/matter-js/tree/master/examples" target="_blank" rel="noopener noreferrer">examples 原始碼</a></li></ul></details>
+</article>
+</main>
+<p class="empty" id="empty">沒有符合條件的套件。</p>
+<footer>
+<p>「需確認」：自動檢查時網站回 403（多半是 CodePen／CodeSandbox／GitHub 擋程式請求），未確認能否開啟，請用瀏覽器確認。</p>
+<p>所有連結只開啟對方官方網站，本頁不載入任何外部程式或圖片。使用套件前請讀「審查報告」的使用條件，並釘在報告記錄的版本。</p>
+<p>完整審查報告不公開；各套件的審查版本與等級見 repo 根目錄的 reviews.json。</p>
+</footer>
+</div>
+<script>
+(function(){
+  var g='', cards=[].slice.call(document.querySelectorAll('.card'));
+  var q=document.getElementById('q'), fw=document.getElementById('fw'), mit=document.getElementById('mit');
+  function apply(){
+    var s=q.value.trim().toLowerCase(), n=0;
+    cards.forEach(function(c){
+      var ok=(!g||c.dataset.group===g)&&(!fw.value||c.dataset.fw===fw.value)&&(!mit.checked||c.dataset.mit==='1')&&(!s||c.dataset.search.indexOf(s)>=0);
+      c.hidden=!ok; if(ok)n++;
+    });
+    document.getElementById('count').textContent=n+' / '+cards.length;
+    document.getElementById('empty').style.display=n?'none':'block';
+    var p=new URLSearchParams(); if(g)p.set('g',g); if(s)p.set('q',s); if(fw.value)p.set('fw',fw.value); if(mit.checked)p.set('mit','1');
+    history.replaceState(null,'',p.toString()?'?'+p:location.pathname);
+  }
+  document.querySelectorAll('.chip').forEach(function(b){
+    b.addEventListener('click',function(){
+      g=b.dataset.g; document.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x===b)}); apply();
+    });
+  });
+  [q,fw,mit].forEach(function(e){e.addEventListener('input',apply)});
+  document.addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement!==q){e.preventDefault();q.focus()}if(e.key==='Escape'){q.value='';apply()}});
+  var p=new URLSearchParams(location.search);
+  if(p.get('q'))q.value=p.get('q'); if(p.get('fw'))fw.value=p.get('fw'); if(p.get('mit'))mit.checked=true;
+  if(p.get('g'))document.querySelectorAll('.chip').forEach(function(b){if(b.dataset.g===p.get('g'))b.click()});
+  apply();
+})();
+</script>
+</body>
+</html>

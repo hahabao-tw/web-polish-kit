@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swiper — 觸控／3D 輪播</title><link rel="stylesheet" href="../../shared/style.css"><link rel="stylesheet" href="../../node_modules/swiper/swiper-bundle.min.css">
+<style>.swiper{width:280px;height:340px;padding:20px 0}.swiper-slide{border-radius:18px;display:grid;place-items:center;font-size:1.6rem;font-weight:700;color:#000}
+.fx{display:flex;gap:8px;flex-wrap:wrap}.fx button.on{border-color:var(--acc);color:var(--acc)}</style></head>
+<body><script src="../../shared/header.js" data-pkg="swiper@14.5.0" data-license="MIT"></script>
+<div class="wrap"><h1>Swiper</h1><p class="lead">觸控輪播，內建 3D 效果。可滑動、拖曳或用鍵盤左右鍵；按按鈕切換效果。</p>
+<div class="fx" id="fx"></div>
+<div class="stage"><div class="swiper" id="sw"><div class="swiper-wrapper" id="wrapper"></div><div class="swiper-pagination"></div></div></div>
+<pre>new Swiper('.swiper', { effect: 'cards', grabCursor: true, keyboard: true, pagination: { el: '.swiper-pagination' } })</pre>
+<p class="note">卡片用純色與文字；未使用 Swiper repo demos/images 內的照片（未標示授權）。</p></div>
+<script src="../../node_modules/swiper/swiper-bundle.min.js"></script>
+<script>
+var colors = ['#7cc4ff', '#ffcc66', '#6ee7a8', '#ff8fa3', '#c3a6ff', '#ffd6a5'];
+var w = document.getElementById('wrapper');
+colors.forEach(function (c, i) { var s = document.createElement('div'); s.className = 'swiper-slide'; s.style.background = c; s.textContent = '卡片 ' + (i + 1); w.appendChild(s); });
+var sw, fx = document.getElementById('fx');
+function make(effect) {
+  if (sw) sw.destroy(true, true);
+  sw = new Swiper('#sw', { effect: effect, grabCursor: true, keyboard: true, loop: effect !== 'cards', centeredSlides: true,
+    pagination: { el: '.swiper-pagination', clickable: true }, coverflowEffect: { rotate: 40, depth: 120 } });
+  [].forEach.call(fx.children, function (b) { b.classList.toggle('on', b.textContent === effect); });
+}
+['cards', 'coverflow', 'cube', 'flip', 'fade', 'creative'].forEach(function (e) { var b = document.createElement('button'); b.textContent = e; b.onclick = function () { make(e); }; fx.appendChild(b); });
+make('cards');
+</script></body></html>

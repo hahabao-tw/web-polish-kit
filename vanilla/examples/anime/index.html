@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anime.js — 交錯動畫</title><link rel="stylesheet" href="../../shared/style.css">
+<style>.grid{display:grid;grid-template-columns:repeat(14,1fr);gap:6px}.cell{aspect-ratio:1;border-radius:4px;background:var(--acc)}</style></head>
+<body><script src="../../shared/header.js" data-pkg="animejs@5.1.0" data-license="MIT"></script>
+<div class="wrap"><h1>Anime.js</h1><p class="lead">一套 <code>animate()</code> API 驅動 CSS、SVG、DOM 屬性；<code>stagger</code> 從點擊位置向外擴散。點任一格。</p>
+<div class="stage"><div class="grid" id="grid"></div></div>
+<pre>import { animate, stagger } from 'animejs'
+animate('.cell', { scale: [{ to: .2 }, { to: 1 }], delay: stagger(40, { grid: [14, 8], from: index }) })</pre>
+<p class="note">Anime.js 本體 MIT；官網的視覺化編輯器是另售的專有授權套件，不在本範例內。</p></div>
+<script type="module">
+import { animate, stagger } from '../../node_modules/animejs/dist/bundles/anime.esm.min.js';
+const grid = document.getElementById('grid');
+for (let i = 0; i < 14 * 8; i++) { const c = document.createElement('div'); c.className = 'cell'; c.dataset.i = i; grid.appendChild(c); }
+function wave(from) {
+  animate('.cell', { scale: [{ to: .2, ease: 'outSine', duration: 250 }, { to: 1, ease: 'inOutQuad', duration: 600 }],
+    opacity: [{ to: .3, duration: 250 }, { to: 1, duration: 600 }], delay: stagger(40, { grid: [14, 8], from }) });
+}
+grid.addEventListener('click', e => { if (e.target.dataset.i) wave(+e.target.dataset.i); });
+wave('center');
+</script></body></html>

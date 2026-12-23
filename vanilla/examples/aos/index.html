@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AOS — 捲動進場動畫</title><link rel="stylesheet" href="../../shared/style.css"><link rel="stylesheet" href="../../node_modules/aos/dist/aos.css">
+<style>.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}.box{height:140px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center}</style></head>
+<body><script src="../../shared/header.js" data-pkg="aos@2.3.4" data-license="MIT"></script>
+<div class="wrap"><h1>AOS</h1><p class="lead">在 HTML 加 <code>data-aos</code> 屬性，捲動到該處時自動套用淡入、滑入、翻轉、縮放。不用寫 JS 動畫。</p>
+<pre>&lt;div data-aos="fade-up" data-aos-delay="100"&gt;…&lt;/div&gt;
+AOS.init({ duration: 700, once: true })</pre>
+<p class="note">2018 年後停更。動畫只用 CSS transition，適合儀表板卡片進場；複雜時間軸請用 GSAP。</p>
+<div style="height:50vh"></div>
+<div class="grid" id="grid"></div><div style="height:40vh"></div></div>
+<script src="../../node_modules/aos/dist/aos.js"></script>
+<script>
+var effects = ['fade-up','fade-down','fade-left','fade-right','zoom-in','zoom-out','flip-left','flip-up','slide-up','fade-up-right','zoom-in-up','flip-right'];
+var g = document.getElementById('grid');
+effects.forEach(function (e, i) { var d = document.createElement('div'); d.className = 'box'; d.dataset.aos = e; d.dataset.aosDelay = (i % 4) * 100; d.textContent = e; g.appendChild(d); });
+AOS.init({ duration: 700, once: true });
+</script></body></html>

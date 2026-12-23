@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion — 彈簧與手勢</title><link rel="stylesheet" href="../../shared/style.css">
+<style>.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}.card{height:120px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;cursor:pointer;user-select:none}.box{width:80px;height:80px;border-radius:16px;background:var(--acc)}</style></head>
+<body><script src="../../shared/header.js" data-pkg="motion@15.0.3" data-license="MIT"></script>
+<div class="wrap"><h1>Motion（純 JS 版）</h1><p class="lead">彈簧物理動畫＋ hover／按壓手勢。卡片滑過會浮起、按下會縮，放開彈回；方塊每次點擊用彈簧跳到新位置。</p>
+<div class="stage"><div class="cards" id="cards"></div></div>
+<div class="stage"><div class="box" id="box"></div><p><button id="jump">彈簧跳動</button></p></div>
+<pre>const { animate, hover, press } = Motion
+hover('.card', el =&gt; { animate(el, { y: -6, scale: 1.03 }, { type: 'spring' }); return () =&gt; animate(el, { y: 0, scale: 1 }) })
+press('.card', el =&gt; { animate(el, { scale: .95 }); return () =&gt; animate(el, { scale: 1.03 }, { type: 'spring', stiffness: 500 }) })</pre>
+<p class="note">React 版用法見 <code>react/src/examples/MotionCards.jsx</code>。</p></div>
+<script src="../../node_modules/motion/dist/motion.js"></script>
+<script>
+var animate = Motion.animate, hover = Motion.hover, press = Motion.press;
+var cards = document.getElementById('cards');
+['儀表板', '報表', '設定', '通知', '成員', '帳單'].forEach(function (t) { var c = document.createElement('div'); c.className = 'card'; c.textContent = t; cards.appendChild(c); });
+hover('.card', function (el) { animate(el, { y: -6, scale: 1.03 }, { type: 'spring', stiffness: 300, damping: 20 }); return function () { animate(el, { y: 0, scale: 1 }, { type: 'spring' }); }; });
+press('.card', function (el) { animate(el, { scale: 0.95 }, { duration: 0.1 }); return function () { animate(el, { scale: 1.03 }, { type: 'spring', stiffness: 500, damping: 15 }); }; });
+var x = 0;
+document.getElementById('jump').onclick = function () { x = x ? 0 : 240; animate('#box', { x: x, rotate: x ? 90 : 0 }, { type: 'spring', stiffness: 260, damping: 12 }); };
+</script></body></html>

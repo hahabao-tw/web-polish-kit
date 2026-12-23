@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="connect-src 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>p5.js — 生成藝術</title><link rel="stylesheet" href="../../shared/style.css"></head>
+<body><script src="../../shared/header.js" data-pkg="p5@2.4.0" data-license="LGPL-2.1"></script>
+<div class="wrap"><h1>p5.js</h1><p class="lead">生成藝術：Perlin noise 流場驅動 800 條線，軌跡疊加成像絲綢的圖樣。點畫面重新產生。</p>
+<div class="stage" id="host"></div>
+<pre>new p5(p =&gt; {
+  p.setup = () =&gt; p.createCanvas(w, 380)
+  p.draw = () =&gt; { const a = p.noise(x * .003, y * .003, t) * p.TWO_PI * 2; ... }
+}, host)</pre>
+<p class="note">授權 LGPL-2.1：以獨立 &lt;script&gt; 載入「未修改」的 p5.min.js，你自己的程式不受 LGPL 約束；散布時附上 p5 的 license.txt（見 THIRD_PARTY_NOTICES.md）。<br>本範例為自寫，未複製 p5js.org 的範例（那些是 CC BY-NC-SA，禁止商用）。<br>已設 <code>p5.disableFriendlyErrors = true</code>；並預放空翻譯、以 CSP <code>connect-src 'self'</code> 擋住 p5 載入時向 jsDelivr 抓翻譯檔的請求。</p></div>
+<script>
+// p5 2.4.0 載入時會先找 ./<語系>.json，找不到就向 jsDelivr 抓翻譯檔（見審查報告 S5／A5）。
+// 預先放一份空翻譯到 localStorage，p5 就不會發出任何請求；錯誤提示（FES）本來也已關閉。
+try { localStorage.setItem(navigator.language + '-2.4.0', '{}'); } catch (e) {}
+</script>
+<script src="../../node_modules/p5/lib/p5.min.js"></script>
+<script>
+p5.disableFriendlyErrors = true;
+new p5(function (p) {
+  var pts = [], t = 0;
+  function reset() { p.background(p.color(15, 17, 21)); pts = []; for (var i = 0; i < 800; i++) pts.push({ x: p.random(p.width), y: p.random(p.height), h: p.random([200, 40, 150]) }); t = p.random(1000); }
+  p.setup = function () { p.createCanvas(document.getElementById('host').clientWidth - 32, 380); p.colorMode(p.HSB, 360, 100, 100, 100); p.strokeWeight(1); reset(); };
+  p.draw = function () {
+    for (var i = 0; i < pts.length; i++) {
+      var q = pts[i], a = p.noise(q.x * 0.003, q.y * 0.003, t) * p.TWO_PI * 2;
+      var nx = q.x + Math.cos(a) * 1.5, ny = q.y + Math.sin(a) * 1.5;
+      p.stroke(q.h, 60, 100, 6); p.line(q.x, q.y, nx, ny); q.x = nx; q.y = ny;
+      if (q.x < 0 || q.x > p.width || q.y < 0 || q.y > p.height) { q.x = p.random(p.width); q.y = p.random(p.height); }
+    }
+    t += 0.002;
+  };
+  p.mousePressed = function () { if (p.mouseX >= 0 && p.mouseX <= p.width && p.mouseY >= 0 && p.mouseY <= p.height) reset(); };
+}, document.getElementById('host'));
+</script></body></html>

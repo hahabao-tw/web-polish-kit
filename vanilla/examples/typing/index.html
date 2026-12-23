@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>打字效果（自寫，取代 Typed.js）</title><link rel="stylesheet" href="../../shared/style.css">
+<style>.hero{font-size:clamp(1.6rem,4vw,2.6rem);font-weight:700;min-height:2.4em}.cur{display:inline-block;width:.08em;background:var(--acc);margin-left:2px;animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.cur{animation:none}}</style></head>
+<body><script src="../../shared/header.js" data-pkg="自寫（約 40 行，無相依）" data-license="本 repo"></script>
+<div class="wrap"><h1>打字效果</h1><p class="lead">標題自動打字、刪除、換下一句。用 <code>textContent</code> 寫入，不用 innerHTML，字串來自使用者也不會 XSS；尊重「減少動態效果」設定。</p>
+<div class="stage"><div class="hero">我們做 <span id="t" aria-live="polite"></span><span class="cur" aria-hidden="true">&nbsp;</span></div></div>
+<pre>typewriter(el, ['儀表板', '3D 城市', '互動地圖'], { typeMs: 80, deleteMs: 40, holdMs: 1400 })</pre>
+<p class="note">為什麼不用 Typed.js：v3 改為 GPL-3.0，閉源商用需購買商業授權，且商業授權禁止再散布；預設以 innerHTML 寫入。v2.1.0 雖為 MIT，但未經審查。</p></div>
+<script>
+/**
+ * 打字效果：依序打出 words，停留 holdMs 後刪除，再打下一個。
+ * 回傳 stop()。prefers-reduced-motion 時直接輪播整句、不逐字。
+ */
+function typewriter(el, words, o) {
+  o = Object.assign({ typeMs: 80, deleteMs: 40, holdMs: 1400, loop: true }, o);
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var i = 0, n = 0, deleting = false, timer;
+  function tick() {
+    var w = words[i];
+    if (reduce) { el.textContent = w; i = (i + 1) % words.length; timer = setTimeout(tick, o.holdMs * 1.5); return; }
+    n += deleting ? -1 : 1;
+    el.textContent = w.slice(0, n);
+    var wait = deleting ? o.deleteMs : o.typeMs;
+    if (!deleting && n === w.length) { deleting = true; wait = o.holdMs; if (!o.loop && i === words.length - 1) return; }
+    else if (deleting && n === 0) { deleting = false; i = (i + 1) % words.length; wait = o.typeMs * 4; }
+    timer = setTimeout(tick, wait);
+  }
+  tick();
+  return function stop() { clearTimeout(timer); };
+}
+typewriter(document.getElementById('t'), ['儀表板', '3D 城市', '互動地圖', '<b>標籤也照原樣顯示</b>']);
+</script></body></html>

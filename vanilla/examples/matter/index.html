@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matter.js — 2D 物理</title><link rel="stylesheet" href="../../shared/style.css">
+<style>#host canvas{width:100%;border-radius:10px;display:block}</style></head>
+<body><script src="../../shared/header.js" data-pkg="matter-js@0.20.0" data-license="MIT"></script>
+<div class="wrap"><h1>Matter.js</h1><p class="lead">2D 物理引擎：重力、碰撞、彈性。可以用滑鼠抓起物體丟出去；按鈕會再丟一批下來。</p>
+<div class="stage" id="host"></div><p><button id="drop">再丟一批</button> <button id="flip">重力反轉</button></p>
+<pre>const { Engine, Render, Runner, Bodies, Composite, Mouse, MouseConstraint } = Matter
+const engine = Engine.create()
+Composite.add(engine.world, Bodies.circle(x, y, 20, { restitution: .8 }))</pre>
+<p class="note">已約 2.5 年沒有新版，版本釘 0.20.0。</p></div>
+<script src="../../node_modules/matter-js/build/matter.min.js"></script>
+<script>
+var M = Matter, host = document.getElementById('host'), W = host.clientWidth - 32, H = 380;
+var engine = M.Engine.create();
+var render = M.Render.create({ element: host, engine: engine, options: { width: W, height: H, wireframes: false, background: 'transparent', pixelRatio: Math.min(devicePixelRatio, 2) } });
+var wall = { isStatic: true, render: { fillStyle: '#2a2f37' } };
+M.Composite.add(engine.world, [M.Bodies.rectangle(W / 2, H + 25, W, 50, wall), M.Bodies.rectangle(W / 2, -25, W, 50, wall), M.Bodies.rectangle(-25, H / 2, 50, H, wall), M.Bodies.rectangle(W + 25, H / 2, 50, H, wall)]);
+var colors = ['#7cc4ff', '#ffcc66', '#6ee7a8', '#ff8fa3'];
+function drop() {
+  for (var i = 0; i < 18; i++) {
+    var x = 40 + Math.random() * (W - 80), o = { restitution: 0.7, render: { fillStyle: colors[i % 4] } };
+    M.Composite.add(engine.world, i % 2 ? M.Bodies.circle(x, 20, 12 + Math.random() * 14, o) : M.Bodies.polygon(x, 20, 3 + (i % 4), 18 + Math.random() * 10, o));
+  }
+}
+var mouse = M.Mouse.create(render.canvas);
+M.Composite.add(engine.world, M.MouseConstraint.create(engine, { mouse: mouse, constraint: { stiffness: 0.2, render: { visible: false } } }));
+render.mouse = mouse;
+M.Render.run(render); M.Runner.run(M.Runner.create(), engine); drop();
+document.getElementById('drop').onclick = drop;
+document.getElementById('flip').onclick = function () { engine.gravity.y *= -1; };
+</script></body></html>

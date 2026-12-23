@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three.js — 3D 場景</title><link rel="stylesheet" href="../../shared/style.css">
+<style>#c{width:100%;height:420px;display:block;border-radius:10px;touch-action:none}</style>
+<script type="importmap">{ "imports": { "three": "../../node_modules/three/build/three.module.js", "three/addons/": "../../node_modules/three/examples/jsm/" } }</script></head>
+<body><script src="../../shared/header.js" data-pkg="three@0.188.0" data-license="MIT"></script>
+<div class="wrap"><h1>Three.js</h1><p class="lead">瀏覽器 3D：一組會呼吸的立方體陣列，可拖曳旋轉、滾輪縮放（OrbitControls）。滑鼠指到的方塊會亮起。</p>
+<div class="stage"><canvas id="c"></canvas></div>
+<pre>import * as THREE from 'three'
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
+const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(), new THREE.MeshStandardMaterial(), 400)</pre>
+<p class="note">不要從 three.js repo 的 examples/models、textures、sounds 複製素材到商用網站（部分為 CC BY-NC）；npm 套件不含這些素材。</p></div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 200); camera.position.set(18, 16, 18);
+const controls = new OrbitControls(camera, canvas); controls.enableDamping = true;
+scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(10, 20, 5); scene.add(sun);
+const N = 20, mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(0.8, 1, 0.8), new THREE.MeshStandardMaterial({ roughness: 0.4 }), N * N);
+const base = new THREE.Color(0x7cc4ff), hot = new THREE.Color(0xffcc66), m = new THREE.Matrix4(), c = new THREE.Color();
+scene.add(mesh);
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(-9, -9); let hover = -1;
+canvas.addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); ptr.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); });
+canvas.addEventListener('pointerleave', () => ptr.set(-9, -9));
+function resize() { const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+new ResizeObserver(resize).observe(canvas);
+renderer.setAnimationLoop(t => {
+  t /= 1000;
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+    const k = i * N + j, d = Math.hypot(i - N / 2, j - N / 2), h = 1 + Math.sin(d * 0.6 - t * 2) * 0.8 + (k === hover ? 1.5 : 0);
+    m.makeScale(1, h * 2, 1).setPosition(i - N / 2, h, j - N / 2); mesh.setMatrixAt(k, m);
+    mesh.setColorAt(k, k === hover ? hot : c.copy(base).offsetHSL(0, 0, Math.sin(d * 0.6 - t * 2) * 0.12));
+  }
+  mesh.instanceMatrix.needsUpdate = true; mesh.instanceColor.needsUpdate = true;
+  ray.setFromCamera(ptr, camera); const hit = ray.intersectObject(mesh)[0]; hover = hit ? hit.instanceId : -1;
+  controls.update(); renderer.render(scene, camera);
+});
+</script></body></html>

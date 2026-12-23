@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper.js — 向量變形</title><link rel="stylesheet" href="../../shared/style.css">
+<style>#c{width:100%;height:380px;display:block}</style></head>
+<body><script src="../../shared/header.js" data-pkg="paper@0.17.0（paper-core）" data-license="MIT"></script>
+<div class="wrap"><h1>Paper.js</h1><p class="lead">向量繪圖：一條會隨時間起伏的平滑貝茲曲線，滑鼠移動時曲線被「拉」向游標。</p>
+<div class="stage"><canvas id="c" resize></canvas></div>
+<pre>paper.setup(canvas)
+const path = new paper.Path({ strokeColor: '#7cc4ff', strokeWidth: 6 })
+paper.view.onFrame = e =&gt; { path.segments.forEach(...); path.smooth({ type: 'continuous' }) }</pre>
+<p class="note">使用 <code>paper-core</code>（純 JS API），不使用 PaperScript——PaperScript 會 eval 腳本，且需要 CSP <code>unsafe-eval</code>。</p></div>
+<script src="../../node_modules/paper/dist/paper-core.min.js"></script>
+<script>
+paper.setup(document.getElementById('c'));
+var view = paper.view, N = 14, mouse = null;
+var path = new paper.Path({ strokeColor: '#7cc4ff', strokeWidth: 6, strokeCap: 'round' });
+var fill = new paper.Path({ fillColor: new paper.Color(0.49, 0.77, 1, 0.12) });
+for (var i = 0; i <= N; i++) path.add(new paper.Point(view.size.width * i / N, view.size.height / 2));
+view.onMouseMove = function (e) { mouse = e.point; };
+view.onFrame = function (e) {
+  var W = view.size.width, H = view.size.height;
+  path.segments.forEach(function (s, i) {
+    var x = W * i / N, y = H / 2 + Math.sin(e.time * 2 + i * 0.7) * H * 0.15;
+    if (mouse) { var d = Math.abs(mouse.x - x); if (d < 150) y += (mouse.y - y) * (1 - d / 150); }
+    s.point = new paper.Point(x, y);
+  });
+  path.smooth({ type: 'continuous' });
+  fill.segments = path.segments.concat([new paper.Segment(new paper.Point(W, H)), new paper.Segment(new paper.Point(0, H))]);
+};
+</script></body></html>

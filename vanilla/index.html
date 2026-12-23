@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>web-polish-kit — 純 JS 範例</title><link rel="stylesheet" href="shared/style.css">
+<style>.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}.grid a{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--fg);text-decoration:none;transition:transform .15s,border-color .15s}
+.grid a:hover{transform:translateY(-2px);border-color:var(--acc)}.grid b{display:block}.grid span{color:var(--mut);font-size:.88rem}.grp{margin:28px 0 10px;color:var(--mut);font-size:.9rem}</style></head>
+<body><div class="wrap"><h1>web-polish-kit</h1>
+<p class="lead">網站動畫／互動套件的最小範例。每個套件的版本都釘在審查過的版本；授權與使用條件見 README 與 THIRD_PARTY_NOTICES.md。</p>
+<div id="list"></div></div>
+<script>
+var G = [
+ ['組合', [['combo-dashboard', '儀表板組合', 'Lenis + GSAP + AOS：平滑捲動、數字跳動、捲動長條圖、卡片進場']]],
+ ['捲動與轉場', [['lenis', 'Lenis', '平滑捲動與進度條'], ['barba', 'Barba.js', '換頁不重載＋轉場'], ['aos', 'AOS', '12 種捲動進場效果']]],
+ ['動畫', [['gsap', 'GSAP', '時間軸＋ScrollTrigger'], ['anime', 'Anime.js', '點擊擴散的交錯動畫'], ['motion', 'Motion', '彈簧與 hover／按壓手勢'], ['lottie', 'Lottie（light）', '播放 AE 動畫 JSON']]],
+ ['3D 與圖形', [['three', 'Three.js', '可旋轉的 3D 立方體陣列'], ['pixi', 'PixiJS', '2,000 粒子與滑鼠互動'], ['paper', 'Paper.js', '跟著游標起伏的向量曲線'], ['p5', 'p5.js', 'Perlin noise 流場生成藝術']]],
+ ['互動元件', [['typing', '打字效果（自寫）', '取代 Typed.js，無相依'], ['swiper', 'Swiper', '6 種 3D 輪播效果'], ['matter', 'Matter.js', '可抓取丟擲的物理世界']]]
+];
+var list = document.getElementById('list');
+G.forEach(function (g) {
+  var h = document.createElement('div'); h.className = 'grp'; h.textContent = g[0]; list.appendChild(h);
+  var grid = document.createElement('div'); grid.className = 'grid';
+  g[1].forEach(function (e) { var a = document.createElement('a'); a.href = 'examples/' + e[0] + '/'; var b = document.createElement('b'); b.textContent = e[1]; var s = document.createElement('span'); s.textContent = e[2]; a.append(b, s); grid.appendChild(a); });
+  list.appendChild(grid);
+});
+</script></body></html>

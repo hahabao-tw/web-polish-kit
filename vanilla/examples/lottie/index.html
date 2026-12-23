@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lottie（light）— 播放 AE 動畫</title><link rel="stylesheet" href="../../shared/style.css">
+<style>#anim{width:240px;height:240px;margin:auto}</style></head>
+<body><script src="../../shared/header.js" data-pkg="lottie-web@5.13.0（lottie_light）" data-license="MIT"></script>
+<div class="wrap"><h1>Lottie（light 版）</h1><p class="lead">播放 After Effects 匯出的 JSON 動畫。這裡用 <code>lottie_light</code>：不含 expressions，因此不會 eval 動畫檔裡的程式碼。</p>
+<div class="stage"><div id="anim"></div><p style="text-align:center"><button id="pp">暫停／播放</button> <button id="rev">反向</button> 速度 <input id="spd" type="range" min="0.25" max="3" step="0.25" value="1"></p></div>
+<pre>lottie.loadAnimation({ container, renderer: 'svg', loop: true, autoplay: true, path: 'pulse.json' })</pre>
+<p class="note">安全條件：只播放自己產出、自己託管的動畫 JSON；不要用完整版 <code>lottie.min.js</code> 播放來源不明的檔案（會 eval expressions）；不要安裝 repo 內的 AE 外掛 .zxp。<br><code>pulse.json</code> 是本 repo 自製的示範動畫。</p></div>
+<script src="../../node_modules/lottie-web/build/player/lottie_light.min.js"></script>
+<script>
+var a = lottie.loadAnimation({ container: document.getElementById('anim'), renderer: 'svg', loop: true, autoplay: true, path: 'pulse.json' });
+var playing = true, dir = 1;
+document.getElementById('pp').onclick = function () { playing ? a.pause() : a.play(); playing = !playing; };
+document.getElementById('rev').onclick = function () { dir = -dir; a.setDirection(dir); };
+document.getElementById('spd').oninput = function (e) { a.setSpeed(+e.target.value); };
+</script></body></html>

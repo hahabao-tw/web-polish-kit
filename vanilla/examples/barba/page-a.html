@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barba.js — 頁面 A</title><link rel="stylesheet" href="../../shared/style.css">
+<style>.hero{height:40vh;border-radius:14px;display:grid;place-items:center;font-size:2.4rem;color:#000}</style></head>
+<body data-barba="wrapper"><script src="../../shared/header.js" data-pkg="@barba/core@2.10.3" data-license="MIT"></script>
+<div class="wrap"><h1>Barba.js</h1><p class="lead">換頁不整頁重載：攔截同網域連結、抓下一頁 HTML、只替換 container，並播放轉場動畫。</p>
+<main data-barba="container" data-barba-namespace="a">
+<div class="hero" style="background:#7cc4ff">頁面 A</div>
+<p><a href="page-b.html">前往另一頁 →</a>（注意：網址會變，但頂欄不會重新載入）</p>
+</main>
+<pre>barba.init({ transitions: [{
+  leave: ({ current }) =&gt; current.container.animate([{opacity:1},{opacity:0}], 300).finished,
+  enter: ({ next }) =&gt; next.container.animate([{opacity:0, transform:'translateY(20px)'},{opacity:1}], 400).finished,
+}] })</pre>
+<p class="note">Barba 只對同網域連結發 XHR GET；網站必須以 http 伺服器開啟（不能用 file://）。</p></div>
+<script src="../../node_modules/@barba/core/dist/barba.umd.js"></script>
+<script>
+barba.init({ transitions: [{
+  name: 'fade',
+  leave: function (d) { return d.current.container.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'forwards' }).finished; },
+  enter: function (d) { return d.next.container.animate([{ opacity: 0, transform: 'translateY(20px)' }, { opacity: 1, transform: 'none' }], { duration: 400 }).finished; }
+}] });
+</script></body></html>

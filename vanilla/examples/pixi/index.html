@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PixiJS — WebGL 2D 粒子</title><link rel="stylesheet" href="../../shared/style.css">
+<style>#host{height:420px;border-radius:10px;overflow:hidden}</style></head>
+<body><script src="../../shared/header.js" data-pkg="pixi.js@8.24.0" data-license="MIT"></script>
+<div class="wrap"><h1>PixiJS</h1><p class="lead">WebGL 加速的 2D 繪圖：2,000 個粒子即時運算，滑鼠靠近會被推開。</p>
+<div class="stage"><div id="host"></div><p id="fps" class="lead"></p></div>
+<pre>import { Application, Graphics, Container } from 'pixi.js'
+const app = new Application(); await app.init({ resizeTo: host, antialias: true, backgroundAlpha: 0 })
+app.ticker.add(() =&gt; { /* 更新粒子 */ })</pre>
+<p class="note">不使用 KTX2／Basis 壓縮貼圖（其轉碼器預設從 jsDelivr 載入）；要用時以 setKTXTranscoderPath／setBasisTranscoderPath 改成自架。</p></div>
+<script type="module">
+import { Application, Graphics, Container, Sprite } from '../../node_modules/pixi.js/dist/pixi.min.mjs';
+const host = document.getElementById('host');
+const app = new Application();
+await app.init({ resizeTo: host, antialias: true, backgroundAlpha: 0 });
+host.appendChild(app.canvas);
+const layer = new Container(); app.stage.addChild(layer);
+const tex = app.renderer.generateTexture(new Graphics().circle(0, 0, 3).fill(0xffffff));
+const colors = [0x7cc4ff, 0xffcc66, 0x6ee7a8], P = [];
+for (let i = 0; i < 2000; i++) {
+  const s = new Sprite(tex); s.anchor.set(0.5); s.tint = colors[i % 3]; s.alpha = 0.8;
+  s.x = Math.random() * app.screen.width; s.y = Math.random() * app.screen.height;
+  P.push({ s, vx: (Math.random() - .5) * 1.2, vy: (Math.random() - .5) * 1.2 }); layer.addChild(s);
+}
+let mx = -999, my = -999;
+app.canvas.addEventListener('pointermove', e => { const r = app.canvas.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+app.canvas.addEventListener('pointerleave', () => { mx = my = -999; });
+const fps = document.getElementById('fps');
+app.ticker.add(t => {
+  const W = app.screen.width, H = app.screen.height;
+  for (const p of P) {
+    const dx = p.s.x - mx, dy = p.s.y - my, d2 = dx * dx + dy * dy;
+    if (d2 < 8000) { const f = 60 / (d2 + 50); p.vx += dx * f; p.vy += dy * f; }
+    p.vx *= 0.98; p.vy *= 0.98; p.s.x = (p.s.x + p.vx * t.deltaTime + W) % W; p.s.y = (p.s.y + p.vy * t.deltaTime + H) % H;
+  }
+  fps.textContent = '粒子 2,000 個 · ' + Math.round(app.ticker.FPS) + ' FPS';
+});
+</script></body></html>

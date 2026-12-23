@@ -1,0 +1,17 @@
+{
+  "name": "web-polish-kit-react",
+  "private": true,
+  "type": "module",
+  "description": "React 19 範例原始碼。react、react-dom、vite 尚未經審查，審查後再加入 dependencies 並安裝（見 README）。",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@react-three/fiber": "9.8.2",
+    "lenis": "1.3.32",
+    "motion": "15.0.3",
+    "swiper": "14.5.0",
+    "three": "0.188.0"
+  }
+}
