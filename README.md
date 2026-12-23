@@ -34,7 +34,7 @@ web-polish-kit/
 │       ├── gsap/ anime/ motion/ lottie/
 │       ├── three/ pixi/ paper/ p5/
 │       └── typing/ swiper/ matter/
-└── react/                   React 19 範例原始碼（尚未安裝，見下方）
+└── react/                   React 19 + Vite 範例
 ```
 
 ## 套件總表
@@ -58,18 +58,23 @@ web-polish-kit/
 | ~~Typed.js~~ | — | GPL-3.0 | 不收錄；改用 `examples/typing/` 自寫版 |
 | ~~Theatre.js~~ | — | Apache-2.0＋AGPL | 不收錄；已停止維護，編輯器為 AGPL |
 
-## React 範例（尚未安裝）
+## React 範例
 
-`react/src/examples/` 有 Motion、React Three Fiber、Swiper、Lenis 的 React 寫法，但 **`react`、`react-dom`、`vite`、`@vitejs/plugin-react` 還沒經過審查**，所以 `react/package.json` 刻意沒有列它們。
-
-審查通過後：
+`react/` 是 React 19 + Vite 的範例：Motion 彈簧卡片（含共享版面動畫）、React Three Fiber 3D 場景（lazy 載入）、Swiper 卡片輪播、Lenis 整頁平滑捲動。
 
 ```bash
 cd react
-npm install react@<審查版本> react-dom@<審查版本>       # R3F 9.8.2 需要 >=19 <19.4
-npm install -D vite@<審查版本> @vitejs/plugin-react@<審查版本>
-npm run dev
+npm ci
+npm audit signatures   # 確認套件簽章
+npm run dev            # http://localhost:5173（預設只綁 localhost；不要加 --host）
+npm run build && npm run preview
 ```
+
+| 套件 | 版本 | 授權 | 使用條件 |
+|---|---|---|---|
+| React / react-dom | 19.3.1 | MIT | 不要用 AI 代理開 React 的原始碼 repo（內含 .claude 設定） |
+| Vite | 8.4.5 | MIT（lightningcss 為 MPL-2.0） | dev server 不加 `--host`、保留 `server.fs` 預設 |
+| @vitejs/plugin-react | 6.4.0 | MIT | — |
 
 ## 共同規則
 

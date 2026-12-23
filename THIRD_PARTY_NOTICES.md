@@ -2,7 +2,7 @@
 
 本 repo 不包含下列套件的原始碼；它們由 npm 安裝到 `node_modules/`（不入版控）。以下為散布網站時需附上的授權聲明。
 
-另需留意：react/ 的 @react-three/fiber 9.8.2（MIT，Copyright (c) 2019-2025 Poimandres），安裝後其授權在 `react/node_modules/@react-three/fiber/LICENSE`。
+react/ 另使用 react、react-dom 19.3.1（MIT，Meta）與 @react-three/fiber 9.8.2（MIT，Poimandres）；建置產物會包含它們，散布時附上 `react/node_modules/<套件>/LICENSE`。Vite 與 @vitejs/plugin-react 只在開發時使用，不進入網站產物。
 
 ## lenis@1.3.32
 

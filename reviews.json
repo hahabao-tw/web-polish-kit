@@ -193,6 +193,42 @@
       "license": "MIT",
       "npm_vs_sha": "38 檔與 git 相同",
       "report": "reports/liabru__matter-js/2026-12-21/report.md（私人）"
+    },
+    {
+      "repo": "facebook/react",
+      "npm": "react, react-dom",
+      "version": "19.3.1",
+      "in_kit": true,
+      "reviewed_sha": "61aa00df822d0eb76d0362eb8b6fdd3527693efe",
+      "reviewed_at": "2026-12-23",
+      "level": "conditional",
+      "license": "MIT",
+      "npm_vs_sha": "gitHead 與 provenance = 審查 SHA",
+      "report": "reports/facebook__react/2026-12-23/report.md（私人）"
+    },
+    {
+      "repo": "vitejs/vite",
+      "npm": "vite",
+      "version": "8.4.5",
+      "in_kit": true,
+      "reviewed_sha": "1fe551f1c791a0495f9a32ad041f88d9a4680203",
+      "reviewed_at": "2026-12-23",
+      "level": "conditional",
+      "license": "MIT",
+      "npm_vs_sha": "provenance gitCommit = 審查 SHA；20 檔與 tag 相同，其餘為 dist",
+      "report": "reports/vitejs__vite/2026-12-23/report.md（私人）"
+    },
+    {
+      "repo": "vitejs/vite-plugin-react",
+      "npm": "@vitejs/plugin-react",
+      "version": "6.4.0",
+      "in_kit": true,
+      "reviewed_sha": "5e9b8743c4ca9c5a027c13e2f1acf4024c2fed83",
+      "reviewed_at": "2026-12-23",
+      "level": "conditional",
+      "license": "MIT",
+      "npm_vs_sha": "gitHead 與 provenance = 審查 SHA",
+      "report": "reports/vitejs__vite-plugin-react/2026-12-23/report.md（私人）"
     }
   ]
 }
