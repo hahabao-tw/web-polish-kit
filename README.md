@@ -82,3 +82,15 @@ npm run build && npm run preview
 - 範例全部從 `node_modules` 載入，不用 CDN；需要 CDN 時寫完整版本並加 SRI。
 - 不啟用 Dependabot／Renovate。
 - 本 repo 不放任何 AI 代理設定檔。
+
+## 網站版（GitHub Pages）
+
+`scripts/build-site.sh` 會組出 `_site/`：入口頁、demo 連結頁、15 個純 JS 範例（只複製用到的套件檔案）、React 範例建置結果與 `LICENSES/`。
+
+```bash
+(cd vanilla && npm ci) && (cd react && npm ci)
+./scripts/build-site.sh
+python3 -m http.server -d _site 8000
+```
+
+GSAP 等套件檔案只出現在部署出去的網站（屬授權允許的「在網站中使用」），不提交進本 repo。
