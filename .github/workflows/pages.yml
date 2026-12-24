@@ -1,0 +1,78 @@
+# 建置 _site/ 並發布到 GitHub Pages。
+# 第三方 Action 一律釘完整 commit SHA（皆已審查）；checkout 與 Node 安裝不用 Action，
+# 改用 git 與 nodejs.org 官方 tarball（SHA-256 寫死驗證）。
+name: pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    timeout-minutes: 15
+    env:
+      NODE_VERSION: v22.24.0
+      NODE_SHA256: d97f6cf3dcda8aac8401ffc168b0e6b6debb387a10816752e40e4bc88de33fa2
+    steps:
+      - name: 取得原始碼（公開 repo，不帶 token）
+        run: |
+          git init -q src
+          git -C src fetch -q --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" "$GITHUB_SHA"
+          git -C src checkout -q FETCH_HEAD
+
+      - name: 安裝 Node（官方 tarball，驗證 SHA-256）
+        run: |
+          f="node-$NODE_VERSION-linux-x64.tar.xz"
+          curl -fsSLo "$RUNNER_TEMP/$f" "https://nodejs.org/dist/$NODE_VERSION/$f"
+          echo "$NODE_SHA256  $RUNNER_TEMP/$f" | sha256sum -c -
+          tar -xJf "$RUNNER_TEMP/$f" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/node-$NODE_VERSION-linux-x64/bin" >> "$GITHUB_PATH"
+
+      - name: 安裝套件（lockfile、不跑安裝腳本）並驗證簽章
+        working-directory: src
+        run: |
+          node -v
+          for d in vanilla react; do
+            (cd "$d" && npm ci --ignore-scripts --no-audit --no-fund && npm audit signatures)
+          done
+
+      - name: 組建網站
+        working-directory: src
+        run: ./scripts/build-site.sh
+
+      - name: 檢查 _site 內沒有 symlink（upload-pages-artifact 會展開 symlink）
+        working-directory: src
+        run: |
+          if [ -n "$(find _site -type l)" ]; then find _site -type l; echo "::error::_site 內有 symlink"; exit 1; fi
+
+      - name: 打包上傳
+        # v5.0.1；內部使用 actions/upload-artifact v7.0.1 (043fb46d…)
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
+        with:
+          path: src/_site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    timeout-minutes: 10
+    steps:
+      - name: 發布
+        id: deployment
+        # v5.0.1
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346

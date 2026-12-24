@@ -81,6 +81,7 @@ npm run build && npm run preview
 - 版本寫死（無 `^`）、提交 lockfile、用 `npm ci`。
 - 範例全部從 `node_modules` 載入，不用 CDN；需要 CDN 時寫完整版本並加 SRI。
 - 不啟用 Dependabot／Renovate。
+- GitHub Actions 一律釘完整 commit SHA，不用 `@v5` 這類會移動的 tag。
 - 本 repo 不放任何 AI 代理設定檔。
 
 ## 網站版（GitHub Pages）
@@ -92,5 +93,7 @@ npm run build && npm run preview
 ./scripts/build-site.sh
 python3 -m http.server -d _site 8000
 ```
+
+推送到 main 後，`.github/workflows/pages.yml` 會自動組建並發布。workflow 只引用兩個已審查的 Action（釘完整 SHA），Node 由 nodejs.org 官方 tarball 安裝並驗證 SHA-256；升級任何 Action 或 Node 版本前須重新審查。
 
 GSAP 等套件檔案只出現在部署出去的網站（屬授權允許的「在網站中使用」），不提交進本 repo。

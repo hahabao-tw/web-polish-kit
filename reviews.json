@@ -230,5 +230,37 @@
       "npm_vs_sha": "gitHead 與 provenance = 審查 SHA",
       "report": "reports/vitejs__vite-plugin-react/2026-12-23/report.md（私人）"
     }
+  ],
+  "github_actions": [
+    {
+      "repo": "actions/upload-pages-artifact",
+      "version": "v5.0.1",
+      "reviewed_sha": "184611a949513b20f61dfa428290541c8711cfdf",
+      "reviewed_at": "2026-12-23",
+      "level": "conditional",
+      "license": "MIT",
+      "note": "composite；只跑 tar；內部釘 upload-artifact v7.0.1",
+      "report": "reports/actions__upload-pages-artifact/2026-12-23/report.md（私人）"
+    },
+    {
+      "repo": "actions/upload-artifact",
+      "version": "v7.0.1",
+      "reviewed_sha": "043fb46d1a93c77aae656e7c1c64a875d1fc6a0a",
+      "reviewed_at": "2026-12-24",
+      "level": "conditional",
+      "license": "MIT",
+      "note": "由 upload-pages-artifact 以 SHA 釘用；與已審 v7.0.2 差異審查",
+      "report": "reports/actions__upload-artifact/2026-12-24/report.md（私人）"
+    },
+    {
+      "repo": "actions/deploy-pages",
+      "version": "v5.0.1",
+      "reviewed_sha": "368f82528645a54fb793d4d04e342629a3f51346",
+      "reviewed_at": "2026-12-23",
+      "level": "conditional",
+      "license": "MIT",
+      "note": "OIDC token 只送 GitHub Pages API",
+      "report": "reports/actions__deploy-pages/2026-12-23/report.md（私人）"
+    }
   ]
 }
